@@ -37,7 +37,7 @@ Retain valid advice when no relevant evidence changes. Do not defend old advice 
 
 ## Work with uncertainty
 
-Ask the two highest-impact questions. If immediate work is requested, proceed with explicit conditional assumptions. When routes cannot be distinguished, select the smallest reversible learning step.
+Ask only about missing information that could change the decision. If immediate work is requested, proceed with explicit conditional assumptions. When routes cannot be distinguished, select the smallest reversible learning step.
 
 Use qualitative confidence with a reason if useful. Avoid numerical confidence, invented market sizes, forecast uplift, and weighted scores. Scenario arithmetic needs explicit inputs, units, assumptions, and uncertainty.
 

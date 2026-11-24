@@ -41,7 +41,7 @@ For a narrow request, deliver the requested work and note material effects elsew
 
 Read [evidence-and-change.md](references/evidence-and-change.md) for evidence conflicts, initial ideas, and reassessment. Read [state-format.md](references/state-format.md) when loading or saving history. If a referenced attachment is unavailable, say so; use the workflow below without pretending to have opened it. Request the missing state reference/template only if needed to produce schema-valid JSON; otherwise return a clearly labeled narrative handoff.
 
-If available, load `.venturemorph/<project-id>/state.json` from the consumer project or a user-supplied handoff. Validate identity and freshness first. Use a stable, valid project ID and retain it through a rename. If no history exists, establish a baseline; do not invent an earlier review. Without file tools, return a portable state block.
+If available, load `.venturemorph/<project-id>/state.json` from the consumer project or a user-supplied handoff. Validate identity and freshness first. Use a stable, valid project ID and retain it through a rename. If no history exists, establish the current baseline.
 
 For Handoff, preserve existing evidence, decisions, complete experiment conditions, and open questions; do not invent new strategy or restart a review unless requested. Recover omitted context from an accessible latest report. If an older state lacks the original experiment contract, mark it incomplete rather than inventing missing conditions.
 
@@ -110,7 +110,7 @@ Use [review.template.md](assets/review.template.md) when available, omitting irr
 6. What would reverse the recommendation and what needs the user's decision.
 7. A state/handoff update with actual persistence status.
 
-When file access and project artifact writes are within scope, save under `.venturemorph/<project-id>/` in the consumer project. Re-read state before writing and preserve unrelated records and user decisions. Stage a candidate in a separate file, validate it, and replace the active state only if its prior contents are unchanged. Use atomic replacement when supported; retain the previous state on validation failure or a concurrent edit. Follow [state-format.md](references/state-format.md) and the template.
+When file access and project artifact writes are within scope, save under `.venturemorph/<project-id>/` in the consumer project. Stage and validate a separate candidate, preserving unrelated records and user decisions. For a single writer, re-read the active state and use atomic replacement when supported. When other writers can update the file, use the host's conditional write or a lock shared by all writers. If the state changed or concurrent writes cannot be coordinated, keep the candidate separate and report the update as pending. Follow [state-format.md](references/state-format.md) and the template.
 
 Keep `project.name` and `project.context` as the attributable current/accepted baseline. Put unaccepted pivots, names, audiences, offerings, and changed constraints in recommendations, assumptions, and review snapshots. Do not promote a recommendation into the baseline merely because the review favors it.
 
@@ -120,7 +120,7 @@ Keep confidential history out of the installed skill and public repository. Reco
 
 If Python is available, run `python <skill-dir>/scripts/check_state.py <state-path> --project-id <project-id>` before finalizing a state file. Otherwise check the reference manually and disclose that automated validation did not run. The checker validates structure and references, not strategic truth.
 
-Without writing tools, provide a copyable state update and say it was not saved. Carry history between platforms explicitly. Do not promise shared memory, background monitoring, or automatic synchronization.
+If a handoff is in scope and the active state cannot be saved, report its status. Provide copyable JSON when the project identity, review date, and schema are available. Otherwise provide a narrative handoff with any missing fields identified. Carry history between platforms explicitly.
 
 ## Final quality check
 

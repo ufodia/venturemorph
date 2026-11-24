@@ -3,6 +3,7 @@
 import copy
 import importlib.util
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -358,6 +359,24 @@ class CommandLineTests(unittest.TestCase):
         result = self.run_file(json.dumps(populated_state()).encode("utf-8"), "--project-id", "other")
         self.assertEqual(result.returncode, 1)
         self.assertIn("$.project.id", result.stderr)
+
+    def test_nonrepresentable_path_preserves_the_cli_result(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "状態.json"
+            path.write_text(json.dumps(populated_state()), encoding="utf-8")
+            environment = dict(os.environ, PYTHONIOENCODING="cp1254")
+            for candidate, code, marker, stream in (
+                (path, 0, "VALID:", "stdout"),
+                (path.with_name("未作成.json"), 2, "IO ERROR:", "stderr"),
+            ):
+                with self.subTest(code=code):
+                    result = subprocess.run(
+                        [sys.executable, str(SCRIPT), str(candidate), "--project-id", "demo"],
+                        env=environment, capture_output=True, encoding="cp1254", check=False,
+                    )
+                    self.assertEqual(result.returncode, code, result.stderr)
+                    self.assertIn(marker, getattr(result, stream))
+                    self.assertNotIn("Traceback", result.stderr)
 
     def test_malformed_json_invalid_utf8_duplicates_and_nonjson_numbers(self):
         for content, message in ((b"{", "line 1"), (b"\xff", "UTF-8"), (b'{"a":1,"a":2}', "duplicate object key"), (b'{"a": NaN}', "non-JSON numeric")):
