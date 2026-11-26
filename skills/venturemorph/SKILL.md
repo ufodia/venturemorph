@@ -24,7 +24,7 @@ Turn a change in a project into a coherent product, growth, and brand decision. 
 
 Identify the project, decision, evaluation date, audience, stage, resources, and desired outcome. Resolve the consumer project's root from explicit user context; never assume the installed skill directory is the project.
 
-Use the user's specified review date/timezone or the host's user-facing time context. Do not infer today's date from a workspace or source filename. If no date is available, return an undated narrative rather than inventing dates for a JSON state.
+Use the user's specified review date/timezone or the host's user-facing time context. Do not infer today's date from a workspace or source filename. Without a review date, use an undated narrative for new material. You can still export an existing verified state unchanged with its recorded dates.
 
 Use these as natural-language intents, not executable commands:
 
@@ -37,13 +37,13 @@ Use these as natural-language intents, not executable commands:
 | Experiment | Design or interpret a test and revisit its associated decision. |
 | Handoff | Export context, decisions, evidence, and unresolved questions. |
 
-For a narrow request, deliver the requested work and note material effects elsewhere. Do not force a full workshop or unrelated naming exercise.
+For a narrow request, follow the relevant sections and deliver the requested decision and its evidence limits. A name-fit question can end with the relevant brand verdict. A result-only review can end with the decision it changes. Include an experiment, new strategy, or saved state only when the requested scope calls for it.
 
 Read [evidence-and-change.md](references/evidence-and-change.md) for evidence conflicts, initial ideas, and reassessment. Read [state-format.md](references/state-format.md) when loading or saving history. If a referenced attachment is unavailable, say so; use the workflow below without pretending to have opened it. Request the missing state reference/template only if needed to produce schema-valid JSON; otherwise return a clearly labeled narrative handoff.
 
 If available, load `.venturemorph/<project-id>/state.json` from the consumer project or a user-supplied handoff. Validate identity and freshness first. Use a stable, valid project ID and retain it through a rename. If no history exists, establish the current baseline.
 
-For Handoff, preserve existing evidence, decisions, complete experiment conditions, and open questions; do not invent new strategy or restart a review unless requested. Recover omitted context from an accessible latest report. If an older state lacks the original experiment contract, mark it incomplete rather than inventing missing conditions.
+For Handoff, preserve existing evidence, decisions, experiment conditions, and open questions without starting a new review. Recover omitted conditions using the [original-protocol check](references/evidence-and-change.md#recover-an-experiments-original-protocol). If the applicable protocol is missing or contradictory, mark the gap and keep result interpretation unresolved unless separate evidence establishes a stopping trigger.
 
 ## 2. Reconstruct reality and identify the change
 
@@ -96,7 +96,7 @@ Choose one experiment addressing the most decision-relevant uncertainty. Specify
 
 Label thresholds proposed until agreed. Distinguish directional learning from statistically supported causal claims. A scheduled end date is not an automatic conclusion. A written plan is not a completed experiment.
 
-When reviewing results, check cohort, denominator, measurement quality, duration, uncertainty, and confounders. State whether evidence supports, weakens, or fails to resolve the hypothesis. Preserve inconclusive outcomes.
+When reviewing results, recover the original protocol and check cohort, denominator, measurement quality, duration, uncertainty, and confounders. State whether evidence supports, weakens, or fails to resolve the hypothesis. Preserve inconclusive outcomes.
 
 ## 7. Deliver and preserve continuity
 
@@ -118,9 +118,9 @@ Preserve the complete experiment contract in the dated `reviews.summary` snapsho
 
 Keep confidential history out of the installed skill and public repository. Record acceptance only from explicit user direction or an attributable existing decision. A request to evaluate is not acceptance. Supersede records with a reason; retain original rationale and evidence. Keep observation dates distinct from review dates and do not silently refresh stale evidence.
 
-If Python is available, run `python <skill-dir>/scripts/check_state.py <state-path> --project-id <project-id>` before finalizing a state file. Otherwise check the reference manually and disclose that automated validation did not run. The checker validates structure and references, not strategic truth.
+If Python is available, run `python "<skill-dir>/scripts/check_state.py" "<state-path>" --project-id "<project-id>"` before finalizing a state file. Resolve the skill directory and use the expected project ID from the active project. Otherwise check the reference manually and disclose that automated validation did not run. The checker validates structure and references, not strategic truth.
 
-If a handoff is in scope and the active state cannot be saved, report its status. Provide copyable JSON when the project identity, review date, and schema are available. Otherwise provide a narrative handoff with any missing fields identified. Carry history between platforms explicitly.
+If a handoff is in scope and the active state cannot be saved, report its status. Provide copyable JSON when the project identity, schema, and any dates required for new records are known. Otherwise provide a narrative handoff with any missing fields identified. Carry history between platforms explicitly.
 
 ## Final quality check
 

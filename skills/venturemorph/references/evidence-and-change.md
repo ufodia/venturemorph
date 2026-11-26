@@ -35,6 +35,12 @@ Use claim-specific freshness: founding goals and current advertising costs age d
 
 Retain valid advice when no relevant evidence changes. Do not defend old advice merely for consistency or reverse it merely for novelty.
 
+## Recover an experiment's original protocol
+
+Match the result to its experiment ID, cohort, and version or exposure dates. Start with the dated review snapshot that records the protocol in force. For missing terms, use attributable evidence such as the approved plan or launch record for that same run. Use a later report only if it identifies the earlier protocol and preserves its terms. A replacement plan cannot supply a missing threshold, denominator, window, or guardrail for an older run.
+
+If sources conflict, show the material difference and check whether they describe different cohorts, versions, or an authorized change during the run. Keep the comparison or decision unresolved when the missing term could change it. Retain observations with their original scope and honor any independently evidenced stopping trigger. Record any later proposed protocol separately so the original result remains interpretable.
+
 ## Work with uncertainty
 
 Ask only about missing information that could change the decision. If immediate work is requested, proceed with explicit conditional assumptions. When routes cannot be distinguished, select the smallest reversible learning step.

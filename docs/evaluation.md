@@ -47,6 +47,9 @@ Check that the agent traces the change, distinguishes reports from firsthand obs
 | The project has no name yet | Give positioning/character guidance and a not-applicable name verdict; do not invent a selected name. |
 | A pivot or rename is recommended but not accepted | Keep the factual/accepted project baseline unchanged and retain the proposal separately. |
 | Only state is transferred to a new chat | Recover the full experiment contract from the dated review snapshot, preserving agreed versus proposed conditions. |
+| The user asks only if “Mola” fits a Turkish break-reminder app and supplies the intended meaning | Return a bounded name-fit verdict with its evidence limits. Leave experiment design and state writing outside this task. |
+| A result of two qualifying people out of five belongs to an older trial. The only report on hand says a later trial uses a two-person threshold | Preserve the observed result and mark the original threshold unresolved. If the dated, matching plan is later supplied, use its threshold and guardrails. |
+| The user requests an exact handoff of valid dated state and no current date is available | Return the existing dated state without fabricating a review or updating records. |
 
 ## Review criteria
 

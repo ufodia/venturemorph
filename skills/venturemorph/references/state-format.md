@@ -48,7 +48,7 @@ Experiment `timebox` is an object with `duration_days` (positive integer; boolea
 
 The compact experiment object is an index, not the entire protocol. In the associated dated `reviews.summary`, retain the decision, audience, intervention, comparator, recruitment/sample, baseline or its collection plan, event/numerator/denominator/window, proposed or agreed threshold, timebox, budget and effort caps, guardrail, and continue/change/stop/inconclusive actions. Preserve brand implications and which conditions were accepted at the time. Write unknowns explicitly.
 
-The snapshot must let a state-only handoff recover the same protocol; do not rely on an unavailable report or mutable record references. A separate report can add detail but cannot substitute for the snapshot. See [the fictional populated example](../assets/project-state.example.json). Older valid files may lack a complete snapshot: retain them, mark the protocol incomplete, and recover it from source material or the user before interpreting a result. Structural validation cannot assess narrative completeness.
+Identify the experiment ID and the version or date of the protocol represented in the snapshot. Keep original planned terms with their record of acceptance and record later changes or results in dated entries. The snapshot must let a state-only handoff recover the same protocol; a separate report can add detail but cannot substitute for it. See [the fictional populated example](../assets/project-state.example.json). For older valid files lacking a complete snapshot, follow the [original-protocol check](evidence-and-change.md#recover-an-experiments-original-protocol). Structural validation cannot assess narrative completeness.
 
 ## Session updates and limits
 

@@ -39,6 +39,7 @@ Character rules: [Concrete product/communication behavior.]
 
 ## Next experiment
 
+- Protocol: [Experiment ID and the plan version or date. If reviewing results, use the plan in force for those observations and record later changes separately.]
 - Decision/hypothesis: [Uncertainty and associated choice.]
 - Audience/comparison: [Recruitment, intervention, comparator.]
 - Metric/baseline: [Event, numerator, denominator, cohort, window, or collection plan.]
