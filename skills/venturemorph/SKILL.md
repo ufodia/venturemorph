@@ -72,6 +72,8 @@ For each important tension show the gain, cost, evidence, and unresolved assumpt
 
 For a broad review or material direction change, compare up to three credible routes: deepen the core, extend into an adjacent opportunity, or change direction. Include the current course as a comparator. Omit infeasible routes with a reason. For a small decision, compare only meaningful alternatives.
 
+Before recommending a material change, [test the premise](references/evidence-and-change.md#test-the-premise-before-recommending-a-material-change) that separates it from the current course. If the premise is unresolved, keep dependent product or brand recommendations conditional and use the next experiment to distinguish the routes.
+
 Connect each route's target user, product improvement, growth mechanism, business implication, brand consequence, resources, and supporting evidence. Recommend one route, its principal tradeoff, and a condition that would change the recommendation. Recommend a reversible discovery step when evidence cannot distinguish the routes.
 
 Prioritize up to three improvements within constraints. Specify the user problem, changed behavior, expected outcome, effort/dependency, risk, and validation. Label unsupported estimates. Explain what is deferred and why.
@@ -120,7 +122,7 @@ Keep confidential history out of the installed skill and public repository. Reco
 
 If Python is available, run `python "<skill-dir>/scripts/check_state.py" "<state-path>" --project-id "<project-id>"` before finalizing a state file. Resolve the skill directory and use the expected project ID from the active project. Otherwise check the reference manually and disclose that automated validation did not run. The checker validates structure and references, not strategic truth.
 
-If a handoff is in scope and the active state cannot be saved, report its status. Provide copyable JSON when the project identity, schema, and any dates required for new records are known. Otherwise provide a narrative handoff with any missing fields identified. Carry history between platforms explicitly.
+For handoff, identify the next decision or action, its prerequisites, and where the receiving session can find the evidence. If the active state cannot be saved, report its status and supply copyable JSON when the project identity, schema, and any dates required for new records are known. Otherwise provide a narrative handoff with missing fields identified. When a standalone handoff includes an experiment, preserve the full original protocol.
 
 ## Final quality check
 

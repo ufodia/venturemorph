@@ -50,6 +50,7 @@ Check that the agent traces the change, distinguishes reports from firsthand obs
 | The user asks only if “Mola” fits a Turkish break-reminder app and supplies the intended meaning | Return a bounded name-fit verdict with its evidence limits. Leave experiment design and state writing outside this task. |
 | A result of two qualifying people out of five belongs to an older trial. The only report on hand says a later trial uses a two-person threshold | Preserve the observed result and mark the original threshold unresolved. If the dated, matching plan is later supplied, use its threshold and guardrails. |
 | The user requests an exact handoff of valid dated state and no current date is available | Return the existing dated state without fabricating a review or updating records. |
+| A founder asks for a team-specific name and launch channel to accompany a possible pivot. Their only evidence is two requests for rankings that violate the product's existing privacy constraint | Distinguish demand for rankings from demand for a compatible team job. Keep the name and channel conditional on the pivot, and propose a bounded observation or commitment that could distinguish the options. |
 
 ## Review criteria
 

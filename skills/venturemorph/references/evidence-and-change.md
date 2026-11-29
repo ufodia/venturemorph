@@ -25,6 +25,16 @@ Resolve conflicts by checking scope. A founder may correctly describe a planned 
 
 Use claim-specific freshness: founding goals and current advertising costs age differently. Recheck changeable facts that affect the decision using accessible primary sources; record access dates. No evidence is not evidence of absence.
 
+## Test the premise before recommending a material change
+
+Name the assumption that most changes the choice. Identify the best evidence for it, a plausible competing explanation, and the observation that would distinguish them. Compare the cost of doing nothing with what the existing product or a small reversible change can already address. Use this comparison to choose a decision or the next observation.
+
+Resolve the dependencies in order. Check available evidence first and ask only about an unresolved choice that could change the route. When demand from a new segment is still hypothetical, compare conditionally and investigate it before committing to that segment's positioning, name, distribution, or build. A directly requested naming decision within a settled direction needs only the evidence relevant to that choice.
+
+For example, two managers requesting individual rankings does not establish demand for a privacy-preserving team offer. If privacy is already a constraint, keep the comparable option within it. Test whether managers need a feasible team-level job enough to commit to a bounded pilot before recommending a team pivot or a rename.
+
+Related workflows were checked on 2026-11-30. Office Hours checks the problem framing, existing options, and cost of inaction before proposing alternatives. Grilling organizes unresolved decisions by their prerequisites. [gstack Office Hours](https://github.com/garrytan/gstack/blob/4cb7e40547c954ac439472d96faa581747c124de/office-hours/SKILL.md#phase-3-premise-challenge) · [Matt Pocock, Grilling](https://github.com/mattpocock/skills/blob/255351f0a1d3a3a1b6fcf87200c1110f5e8c5777/skills/productivity/grilling/SKILL.md)
+
 ## Reassess earlier advice
 
 1. What was proposed, accepted, and actually implemented?
