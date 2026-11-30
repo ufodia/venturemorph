@@ -35,6 +35,16 @@ For example, two managers requesting individual rankings does not establish dema
 
 Related workflows were checked on 2026-11-30. Office Hours checks the problem framing, existing options, and cost of inaction before proposing alternatives. Grilling organizes unresolved decisions by their prerequisites. [gstack Office Hours](https://github.com/garrytan/gstack/blob/4cb7e40547c954ac439472d96faa581747c124de/office-hours/SKILL.md#phase-3-premise-challenge) · [Matt Pocock, Grilling](https://github.com/mattpocock/skills/blob/255351f0a1d3a3a1b6fcf87200c1110f5e8c5777/skills/productivity/grilling/SKILL.md)
 
+### Interview for the problem before pitching a solution
+
+When the choice depends on whether a problem warrants investment, ask people who do the work to walk through the last relevant occurrence. Start with what triggered it, what they did with the tools or alternatives they already had, and what happened next. Ask a separate buyer or approver about the purchase decision when that matters.
+
+Seek a comparable participant for whom the existing approach was enough. If you can only reach people who already report the problem, record that limit. Treat willingness to buy as stated intent, a participant's account of an actual event as reported behavior, and an authorized record you inspected as evidence only of what it shows.
+
+For example, six managers say they would buy automated shift reminders. Ask the staff who hand over shifts to reconstruct their last handoff, including a comparable shift where the shared calendar worked. Check whether the next shift received the update before its start and whether anyone had to follow up. If comparable evidence points to a problem limited to last-minute changes, narrow discovery to those changes before recommending a wider build.
+
+[Magnus Hedemark, External customer and problem discovery](https://github.com/magnus919/agent-skills/blob/13a9d2cf7fa17099b6cd2c620eb777d840d38734/product-discovery/references/customer-problem-discovery.md#start-from-a-bounded-decision) · [Wondel.ai, Customer discovery interviews](https://github.com/wondelai/skills/blob/c37678106e63ef1c5472d848fb3d8b8c5b33fafe/jobs-to-be-done/SKILL.md#5-customer-discovery-interviews)
+
 ## Reassess earlier advice
 
 1. What was proposed, accepted, and actually implemented?

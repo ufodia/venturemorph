@@ -4,7 +4,7 @@
 
 | Situation | Question | Possible next observation |
 | --- | --- | --- |
-| Idea only | Does an identifiable person experience the problem enough to act? | Problem interviews or manual service trial |
+| Idea only | Does an identifiable person experience the problem enough to act? | [Problem interviews](evidence-and-change.md#interview-for-the-problem-before-pitching-a-solution) or manual service trial |
 | Visits without first value | Can suitable users reach the core benefit? | Observe first-use sessions |
 | First value without repeat use | Is the benefit recurring, reliable, and timely? | Return by cohort and natural use cycle |
 | Repeat use without revenue | Is the payer, value unit, or willingness to pay wrong? | Transparent pricing or paid pilot |
