@@ -38,6 +38,10 @@ For a channel specify audience, message, initial action, core value event, repea
 - **Guardrail:** Main possible harm and observable stopping condition.
 - **Actions:** Continue, change, stop, and inconclusive; include any implications for brand.
 
+When a decision has a binding date, work back from the evidence it requires. Allow time for recruitment, exposure, the cohort's observation window, and reporting. If the primary outcome will arrive later, state what the available evidence can support by the deadline and what remains provisional until the full result. Keep the agreed outcome and threshold for the later readout. [Agile adaptive planning](https://github.com/magnus919/agent-skills/blob/488fea0e780ab94f2578d78f4989bee4dda50b7a/agile/references/adaptive-planning.md#establish-the-decision-and-the-cost-of-being-wrong)
+
+For example, a partner needs a decision by January 15 on whether to hold a rollout slot. The pilot exposes users January 4–10 and measures 14-day repeat use, with one additional day for reporting. The first observation window closes January 18 and the full result is available January 25. Early onboarding feedback can inform whether to request a tentative slot. The rollout recommendation remains provisional until the repeat-use evidence is available.
+
 Make outcome rules mutually exclusive and state their precedence. A triggered stopping guardrail overrides a positive primary metric. Missing exposure or outcome data is inconclusive unless an independently observed stopping condition already applies.
 
 Do not infer causal lift from uncontrolled before/after data or small qualitative samples. Interview enthusiasm is not payment evidence. Clicks on a transparent test page measure expressed interest under its conditions, not purchase or retention.
