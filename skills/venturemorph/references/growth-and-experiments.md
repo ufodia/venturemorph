@@ -66,3 +66,38 @@ Switching rules midstream suggests a 16-point gain. Both consistent comparisons 
 If a cell cannot be reconstructed, mark it unknown and identify the missing records. Keep any supported comparison under its own rule. Apply the original threshold only to the agreed metric. If the decision depends on an unavailable comparison, use a period measured both ways or set a new prospective baseline.
 
 Method informed by [Magnus Hedemark's metric definition review](https://github.com/magnus919/agent-skills/blob/05b06a59ed3eac269eeb59d789e83d43998f4d39/product-analytics-and-measurement/references/metric-tree.md#when-a-customer-count-changes-meaning).
+
+### Check whether the audience mix reversed the trend
+
+Before crediting onboarding for higher activation, compare the same acquisition channels in both periods. Choose a segment defined before exposure and relevant to the decision. Keep the outcome definition, unit, eligibility and observation window consistent. Check for overlapping users, missing channels and immature cohorts. A matching total alone cannot prove those conditions.
+
+In this fictional example, each eligible account has seven days to publish a first report. Count each account once. Use an independent `total` row from the same population, followed by mutually exclusive, exhaustive segments. Supply aggregate counts without personal identifiers.
+
+```csv
+segment,before_events,before_eligible,after_events,after_eligible
+total,42,100,68,100
+partner,18,20,64,80
+self,24,80,4,20
+```
+
+Activation rose from 42% to 68%. Partner referrals grew from 20% to 80% of accounts. Within referrals, activation fell from 90% to 80%. Self-service fell from 30% to 20%. The overall gain masks a decline in both channels, a strict Simpson reversal.
+
+To calculate by hand, let each segment's share be its fraction of eligible accounts and its rate be events divided by eligible accounts. Calculate later minus earlier, using unrounded proportions.
+
+| Component | Sum across segments, then multiply by 100 | Example |
+| --- | --- | ---: |
+| Within segments | Change in rate × average of the two shares | −10 pp |
+| Audience mix | Change in share × average of the two rates | +36 pp |
+| Overall | Sum of both components | +26 pp |
+
+Keep the measured gain for the combined audience. Revisit any recommendation to expand the new onboarding on that basis. Check whether the referral channel can sustain its volume and test onboarding within channels before claiming a product improvement. If the intervention itself changes acquisition, the mix may be part of its intended effect. Keep the agreed primary analysis and stopping rules. This breakdown supplies neither a causal estimate nor an uncertainty interval.
+
+**Optional calculator.** Save the example as `channels.csv` and run [compare_mix.py](../scripts/compare_mix.py) from the installed skill folder with Python 3.8+ and the standard library.
+
+```sh
+python scripts/compare_mix.py channels.csv
+```
+
+The script reads UTF-8 CSV and prints JSON. Counts are unsigned integers of up to 16 digits. It compares exact ratios before converting output to decimals. A `_pct` value is a percentage and `_pp` is a percentage-point change. `strict_reversal` requires every segment to move opposite the overall change. Even a false result can hide a large mix change. Missing or zero denominators, duplicate labels and unreconciled totals stop the calculation. Report entering or exiting channels separately. Do not silently omit them or fill a missing rate with zero.
+
+Sources include [Clamp's diagnostic method](https://github.com/clamp-sh/analytics-skills/blob/b9e06c5131a6060114e68893bc34fc77b65a9552/skills/analytics-diagnostic-method/SKILL.md#L154-L168), [JayRHa's A/B test review](https://github.com/JayRHa/agent-skills/blob/090f63b7598402117263a52e55f7d0cd3b1404a9/ab-test-analyzer/SKILL.md#L89), [OpenAI's metric diagnostics](https://github.com/openai/plugins/blob/b81fd9eb0c96f5cfa06cab4479560bdec4c52592/plugins/data-analytics/skills/metric-diagnostics/SKILL.md#L102-L103) and the [Kitagawa decomposition](https://www.michigan.gov/-/media/Project/Websites/mdhhs/Folder3/Folder11/Folder2/Folder111/Folder1/Folder211/20181210PTB_Kitagawa.pdf?rev=0059fdadbb154613bb99cb36099d9293#page=6).

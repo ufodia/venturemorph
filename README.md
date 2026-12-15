@@ -33,6 +33,8 @@ Venturemorph compares your latest project evidence with the previous state, revi
 
 > **Evidence stays visible.** Planned is distinct from shipped, hypothesis from fact, and proposed from accepted. A recommendation becomes your decision only when you accept it.
 
+An activation rate can rise while every channel performs worse. [Check the audience mix](skills/venturemorph/references/growth-and-experiments.md#check-whether-the-audience-mix-reversed-the-trend) by hand or with the optional CSV calculator before expanding a rollout.
+
 The instructions prohibit invented performance numbers, unsupported or unscoped availability claims, and promises of a perfect or unique strategy. Real domain and handle checks are reported with their source, time, and scope.
 
 ## How it works
@@ -172,6 +174,7 @@ For attachment-based use in ChatGPT, provide:
 3. [The review template](skills/venturemorph/assets/review.template.md) and [the state template](skills/venturemorph/assets/project-state.template.json); [the populated example](skills/venturemorph/assets/project-state.example.json) is optional.
 4. Your latest project state and relevant project evidence; include the latest report if the older state omits experiment conditions.
 5. [`scripts/check_state.py`](skills/venturemorph/scripts/check_state.py) only if the host can execute Python and you want automated state validation.
+6. [`scripts/compare_mix.py`](skills/venturemorph/scripts/compare_mix.py) and matched aggregate counts only if you want to calculate audience and rate changes with Python.
 
 Ask ChatGPT to follow the attached workflow. If a reference is missing, the skill returns the available review and labels the missing resource; it does not pretend to have read it. If your workspace supports native installation, install the complete `skills/venturemorph` folder according to that product's instructions.
 
@@ -185,7 +188,7 @@ The repository includes [`agents/openai.yaml`](skills/venturemorph/agents/openai
 | [`skills/venturemorph/references/`](skills/venturemorph/references/) | Supporting review and decision guidance |
 | [`skills/venturemorph/assets/`](skills/venturemorph/assets/) | Review scaffold, project-state templates, and example |
 | [`skills/venturemorph/agents/`](skills/venturemorph/agents/) | Host-facing metadata |
-| [`skills/venturemorph/scripts/`](skills/venturemorph/scripts/) | Optional state validation |
+| [`skills/venturemorph/scripts/`](skills/venturemorph/scripts/) | Optional state validation and audience mix analysis |
 | [`tests/`](tests/) | Repository checks |
 
 <details>

@@ -62,7 +62,7 @@ class DistributionTests(unittest.TestCase):
             "references/growth-and-experiments.md", "references/brand-and-naming.md",
             "references/state-format.md", "assets/review.template.md",
             "assets/project-state.template.json", "assets/project-state.example.json",
-            "scripts/check_state.py",
+            "scripts/check_state.py", "scripts/compare_mix.py",
         ]
         for relative in expected:
             with self.subTest(path=relative):
