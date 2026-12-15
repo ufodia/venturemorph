@@ -100,6 +100,8 @@ Label thresholds proposed until agreed. Distinguish directional learning from st
 
 When reviewing results, recover the original protocol and check cohort, denominator, measurement quality, duration, uncertainty, and confounders. State whether evidence supports, weakens, or fails to resolve the hypothesis. Preserve inconclusive outcomes.
 
+If the metric definition changed, [compare both periods under each rule](references/growth-and-experiments.md#separate-a-definition-change-from-a-behavior-change) before revising the recommendation.
+
 ## 7. Deliver and preserve continuity
 
 Use [review.template.md](assets/review.template.md) when available, omitting irrelevant sections; otherwise use the structure below. Lead with the action and why now. A full review contains:

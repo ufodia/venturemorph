@@ -51,3 +51,18 @@ Without operational authorization, produce the plan. Do not launch campaigns, co
 ## Interpret results
 
 Check definitions, missing data, selection bias, cohort maturity, novelty, seasonality, concurrent changes, and predetermined rules. Use appropriate uncertainty. Preserve inconclusive results and propose the smallest useful follow-up. Never rewrite a threshold after seeing results to manufacture success.
+
+### Separate a definition change from a behavior change
+
+When a metric changes meaning between periods, reconstruct both periods under each definition from the same underlying records. Preserve each period's eligible population and observation window where the rule allows. Show counts and denominators. Compare across a row to assess the trend and down a column to see what reclassification added or removed.
+
+| Synthetic activation rule | Earlier cohort | Later cohort | Change |
+| --- | ---: | ---: | ---: |
+| Published a report within seven days | 40/100 | 36/100 | −4 percentage points |
+| Saved a draft or published within seven days | 60/100 | 56/100 | −4 percentage points |
+
+Switching rules midstream suggests a 16-point gain. Both consistent comparisons show a four-point decline. If the agreed target was 50% published, the later cohort missed it. Investigate the draft-to-publication step before proposing wider rollout. These observations alone cannot identify a cause.
+
+If a cell cannot be reconstructed, mark it unknown and identify the missing records. Keep any supported comparison under its own rule. Apply the original threshold only to the agreed metric. If the decision depends on an unavailable comparison, use a period measured both ways or set a new prospective baseline.
+
+Method informed by [Magnus Hedemark's metric definition review](https://github.com/magnus919/agent-skills/blob/05b06a59ed3eac269eeb59d789e83d43998f4d39/product-analytics-and-measurement/references/metric-tree.md#when-a-customer-count-changes-meaning).
