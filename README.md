@@ -1,15 +1,32 @@
 <p align="center">
-  <picture>
-    <img src="docs/images/venturemorph-cover.png" alt="Venturemorph — product, growth, and brand decisions that evolve with the evidence" width="1200">
-  </picture>
+  <img src="docs/studio.svg" width="100%" alt="Venturemorph revisits a referral plan and proposes testing restaurant purchasing approvals before a rename.">
 </p>
-
-<h1 align="center">Venturemorph</h1>
 
 <p align="center">
-  <strong>Turn changing product evidence into your next decision.</strong><br>
-  A portable AI skill for product direction, growth experiments, and brand evolution.
+  <a href="https://ufodia.github.io/venturemorph/">Visual walkthrough</a> ·
+  <a href="#install-in-claude-code">Install</a> ·
+  <a href="#a-fictional-before-and-after">Example</a> ·
+  <a href="#what-you-get">What you get</a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#use-with-chatgpt-and-other-agents">ChatGPT &amp; other agents</a> ·
+  <a href="docs/compatibility.md">Compatibility</a>
 </p>
+
+# Venturemorph
+
+**What would change your mind about the next product move?**
+
+Venturemorph is an agent skill for founders and product teams. It compares new evidence with earlier advice and recommends what to keep, revise or retire across product, growth and brand.
+
+Consider **PocketMeal**, a fictional meal planner. A shopping-list prototype has shipped. Conversations with restaurants point to slow purchasing approvals. **Test whether staff can complete an approval unaided before investing in a new name.** The interviews alone leave demand uncertain.
+
+```text
+$venturemorph We planned a consumer referral test for PocketMeal.
+Our restaurant pilots now report approval delays. Revisit that plan,
+design one measurable experiment and say whether to keep the name.
+```
+
+After cloning, open [site/index.html](site/index.html) in your browser for the local walkthrough.
 
 <p align="center">
   <a href="https://github.com/ufodia/venturemorph/actions/workflows/checks.yml"><img src="https://github.com/ufodia/venturemorph/actions/workflows/checks.yml/badge.svg" alt="Validate distribution"></a>
@@ -17,10 +34,6 @@
   <a href="https://agentskills.io/specification"><img src="https://img.shields.io/badge/format-Agent%20Skills-5263A6" alt="Format: Agent Skills"></a>
   <a href="docs/compatibility.md"><img src="https://img.shields.io/badge/instructions-portable-54736B" alt="Portable instructions"></a>
 </p>
-
-[What you get](#what-you-get) · [How it works](#how-it-works) · [Install](#install-in-claude-code) · [Example](#a-fictional-before-and-after) · [ChatGPT & other agents](#use-with-chatgpt-and-other-agents) · [Compatibility](docs/compatibility.md)
-
-Venturemorph compares your latest project evidence with the previous state, revisits earlier advice, and returns **up to three priorities, one measurable experiment, and a brand verdict**. It is built for founders, product teams, and independent builders whose product, audience, or growth assumptions are changing.
 
 ## What you get
 
