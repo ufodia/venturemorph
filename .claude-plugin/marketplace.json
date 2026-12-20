@@ -1,0 +1,15 @@
+{
+  "name": "venturemorph",
+  "description": "Install the venturemorph skill as a Claude Code plugin.",
+  "owner": {
+    "name": "ufodia",
+    "url": "https://github.com/ufodia"
+  },
+  "plugins": [
+    {
+      "name": "venturemorph",
+      "source": "./",
+      "description": "An evidence-led skill that evolves product ideas, growth strategy, and brand identity together, with portable decision memory."
+    }
+  ]
+}

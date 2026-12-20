@@ -1,0 +1,19 @@
+{
+  "name": "venturemorph",
+  "description": "An evidence-led skill that evolves product ideas, growth strategy, and brand identity together, with portable decision memory.",
+  "author": {
+    "name": "ufodia",
+    "url": "https://github.com/ufodia"
+  },
+  "homepage": "https://ufodia.github.io/venturemorph/",
+  "repository": "https://github.com/ufodia/venturemorph",
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "product-strategy",
+    "growth-strategy",
+    "branding",
+    "naming",
+    "experiments"
+  ]
+}

@@ -109,6 +109,17 @@ one measurable experiment, and a keep/evolve/rename brand verdict.
 
 Git is used for the installation above. Python is only needed for the optional state checker and repository tests.
 
+**Claude Code plugin**
+
+~~~text
+/plugin marketplace add ufodia/venturemorph
+/plugin install venturemorph@venturemorph
+~~~
+
+Invoke `/venturemorph:venturemorph`. Choose one Claude Code installation method to avoid loading duplicate copies.
+
+To [update the plugin](https://code.claude.com/docs/en/plugins/install), run `claude plugin update venturemorph@venturemorph` in your terminal, then `/reload-plugins` in the session. This repository uses the Git revision as the plugin version. Claude Code may warn about the omitted version during validation.
+
 ## Start with the evidence you have
 
 Share your current product, audience, shipped features, planned work, known bottleneck, brand name and personality, and any observations or measurements. Include the latest project-state file if one exists. If you are starting with an idea, say so; untested assumptions remain hypotheses.
