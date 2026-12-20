@@ -92,10 +92,10 @@ To calculate by hand, let each segment's share be its fraction of eligible accou
 
 Keep the measured gain for the combined audience. Revisit any recommendation to expand the new onboarding on that basis. Check whether the referral channel can sustain its volume and test onboarding within channels before claiming a product improvement. If the intervention itself changes acquisition, the mix may be part of its intended effect. Keep the agreed primary analysis and stopping rules. This breakdown supplies neither a causal estimate nor an uncertainty interval.
 
-**Optional calculator.** Save the example as `channels.csv` and run [compare_mix.py](../scripts/compare_mix.py) from the installed skill folder with Python 3.8+ and the standard library.
+**Optional calculator.** Save the example as `channels.csv` in your project workspace. From that directory, run [compare_mix.py](../scripts/compare_mix.py) with Python 3.8+ and the standard library. Replace `<skill-dir>` with the absolute path to the installed Venturemorph folder.
 
 ```sh
-python scripts/compare_mix.py channels.csv
+python "<skill-dir>/scripts/compare_mix.py" "channels.csv"
 ```
 
 The script reads UTF-8 CSV and prints JSON. Counts are unsigned integers of up to 16 digits. It compares exact ratios before converting output to decimals. A `_pct` value is a percentage and `_pp` is a percentage-point change. `strict_reversal` requires every segment to move opposite the overall change. Even a false result can hide a large mix change. Missing or zero denominators, duplicate labels and unreconciled totals stop the calculation. Report entering or exiting channels separately. Do not silently omit them or fill a missing rate with zero.
