@@ -52,6 +52,24 @@ Without operational authorization, produce the plan. Do not launch campaigns, co
 
 Check definitions, missing data, selection bias, cohort maturity, novelty, seasonality, concurrent changes, and predetermined rules. Use appropriate uncertainty. Preserve inconclusive results and propose the smallest useful follow-up. Never rewrite a threshold after seeing results to manufacture success.
 
+### Bound support in a fixed cohort
+
+Use this for one yes/no item and a pre-agreed minimum share of **all eligible accounts**. Confirm a fixed roster, one valid answer per invited account, the same question and window, and no weighting. Count skipped or invalid answers as unknown. If eligibility, overlap or the denominator is unclear, report the known counts and ask for the missing definition. Keep a respondent-only target on its original denominator.
+
+Report the observed yes share among valid answers, or unknown if none. Separate invited accounts without valid answers from accounts never invited. For each group size N (invited, then eligible), possible yes votes range from the observed yes count to N minus observed no votes. Divide each endpoint by N for the possible shares. These are logical limits. They give no confidence level, market projection or evidence of payment.
+
+For a threshold of at least T percent, use the eligible roster size N and calculate K = ceil(N × T / 100). Round up only when the result is fractional. Compare counts before rounding percentages. The survey criterion is met at K yes votes and unreachable if fewer than K are possible. Otherwise report both ways to settle it. It takes K minus the current yes count to meet the threshold, or N − K + 1 minus the current no count to rule it out. A mixed batch may leave the decision open. Existing guardrails and separate behavioral tests still apply.
+
+Optional local calculation with [survey_bounds.py](../scripts/survey_bounds.py) and Python 3.8+ uses aggregate counts only. Use whole percentages from 1 to 100 and counts up to a trillion. For fractional thresholds use the exact manual rule.
+
+```sh
+python -I -B skills/venturemorph/scripts/survey_bounds.py --eligible 100 --invited 80 --responses 40 --yes 32 --threshold 60
+```
+
+In this fictional pilot, 32 of 40 respondents want an approval step (80%). Forty invited accounts left the item unanswered and 20 never received it. Support could be 40–90% among invitees and 32–92% across the roster. The 60% criterion remains unresolved. Another 28 yes votes would meet it. Another 33 no votes would leave at most 59 yes votes. Preserve this uncertainty in the handoff.
+
+The distinction between coverage and nonresponse comes from [Pawel Huryn’s Survey Design guide](https://github.com/phuryn/pm-skills/blob/9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef/pm-market-research/skills/survey-design/SKILL.md#L64-L91) (MIT). The calculator and examples are original.
+
 ### Separate a definition change from a behavior change
 
 When a metric changes meaning between periods, reconstruct both periods under each definition from the same underlying records. Preserve each period's eligible population and observation window where the rule allows. Show counts and denominators. Compare across a row to assess the trend and down a column to see what reclassification added or removed.

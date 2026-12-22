@@ -175,6 +175,24 @@ These are natural-language request intents, not CLI subcommands:
 
 </details>
 
+## Would the missing answers change the decision?
+
+In a fictional follow-up, PocketMeal asks whether restaurants want a purchase approval step. The team agreed to test a prototype if at least 60 of its 100 eligible restaurants support it. Of 80 invited restaurants, 40 answer and 32 say yes.
+
+| Group | Known yes | Unknown | Possible support |
+| --- | ---: | ---: | ---: |
+| 40 respondents | 32 | 0 | 80% |
+| 80 invitees | 32 | 40 | 40–90% |
+| 100 eligible restaurants | 32 | 60 | 32–92% |
+
+**Keep the decision open.** Another 28 yes votes would reach 60. Another 33 no votes would leave at most 59. The ranges cover every possible completion of this roster. Actual adoption still needs a behavioral test.
+
+Run the optional local calculation from the repository root with Python 3.8+ or [work it out by hand](skills/venturemorph/references/growth-and-experiments.md#bound-support-in-a-fixed-cohort). Use aggregate counts only.
+
+```sh
+python -I -B skills/venturemorph/scripts/survey_bounds.py --eligible 100 --invited 80 --responses 40 --yes 32 --threshold 60
+```
+
 ## Keep continuity between reviews
 
 Store each project's state in the project being reviewed:
@@ -199,6 +217,7 @@ For attachment-based use in ChatGPT, provide:
 4. Your latest project state and relevant project evidence; include the latest report if the older state omits experiment conditions.
 5. [`scripts/check_state.py`](skills/venturemorph/scripts/check_state.py) only if the host can execute Python and you want automated state validation.
 6. [`scripts/compare_mix.py`](skills/venturemorph/scripts/compare_mix.py) and matched aggregate counts only if you want to calculate audience and rate changes with Python.
+7. [`scripts/survey_bounds.py`](skills/venturemorph/scripts/survey_bounds.py) for an optional yes/no survey check with a fixed eligible group.
 
 Ask ChatGPT to follow the attached workflow. If a reference is missing, the skill returns the available review and labels the missing resource; it does not pretend to have read it. If your workspace supports native installation, install the complete `skills/venturemorph` folder according to that product's instructions.
 
@@ -212,7 +231,7 @@ The repository includes [`agents/openai.yaml`](skills/venturemorph/agents/openai
 | [`skills/venturemorph/references/`](skills/venturemorph/references/) | Supporting review and decision guidance |
 | [`skills/venturemorph/assets/`](skills/venturemorph/assets/) | Review scaffold, project-state templates, and example |
 | [`skills/venturemorph/agents/`](skills/venturemorph/agents/) | Host-facing metadata |
-| [`skills/venturemorph/scripts/`](skills/venturemorph/scripts/) | Optional state validation and audience mix analysis |
+| [`skills/venturemorph/scripts/`](skills/venturemorph/scripts/) | Optional state validation, audience mix analysis and survey bounds |
 | [`tests/`](tests/) | Repository checks |
 
 <details>

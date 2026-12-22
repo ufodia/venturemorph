@@ -1,6 +1,6 @@
 ---
 name: venturemorph
-description: "Evolve a project's product direction, growth strategy, brand name, and brand personality together using evidence and portable decision memory. Use for project reviews, feature prioritization, growth bottlenecks, conversion or retention changes masked by audience mix, idea development, audience or pricing changes, pivots, naming and renaming decisions, brand drift, and reassessing earlier advice after new results. Compare what changed, identify product-growth-brand tradeoffs, recommend a coherent direction, and design one measurable experiment."
+description: "Evolve a project's product direction, growth strategy, brand name, and brand personality together using evidence and portable decision memory. Use for project reviews, feature prioritization, growth bottlenecks, product surveys with missing responses, conversion or retention changes masked by audience mix, idea development, audience or pricing changes, pivots, naming and renaming decisions, brand drift, and reassessing earlier advice after new results. Compare what changed, identify product-growth-brand tradeoffs, recommend a coherent direction, and design one measurable experiment."
 ---
 
 # Venturemorph
@@ -99,6 +99,8 @@ Choose one experiment addressing the most decision-relevant uncertainty. Specify
 Label thresholds proposed until agreed. Distinguish directional learning from statistically supported causal claims. A scheduled end date is not an automatic conclusion. A written plan is not a completed experiment.
 
 When reviewing results, recover the original protocol and check cohort, denominator, measurement quality, duration, uncertainty, and confounders. State whether evidence supports, weakens, or fails to resolve the hypothesis. Preserve inconclusive outcomes.
+
+For a yes/no survey about a fixed audience, [check whether missing answers can change the decision](references/growth-and-experiments.md#bound-support-in-a-fixed-cohort) before applying a threshold to the whole group.
 
 If the metric definition changed, [compare both periods under each rule](references/growth-and-experiments.md#separate-a-definition-change-from-a-behavior-change) before revising the recommendation.
 

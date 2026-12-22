@@ -66,6 +66,22 @@ h2{font-size:clamp(38px,4.4vw,65px);line-height:1.06}
 .insight h2{font-size:clamp(30px,3.3vw,45px);margin-top:13px;max-width:22ch}
 .insight p{font-size:clamp(18px,1.46vw,22px);line-height:1.6;align-self:center;max-width:56ch}
 .method{padding:90px 0}
+.survey{margin-bottom:clamp(50px,7vw,90px);border-color:var(--rule)}
+.survey p{font-size:17px;line-height:1.5;margin-top:16px;color:var(--slate)}
+.survey fieldset{border:0;padding:0;margin:0;min-width:0}
+.survey legend{font-weight:600;margin-bottom:12px;padding:0}
+.survey label{display:inline-flex;align-items:center;min-height:44px;gap:6px;margin-right:15px;cursor:pointer}
+.survey input{accent-color:var(--tone);margin:0;width:18px;height:18px}
+.survey input:focus-visible{outline:3px solid var(--tone);outline-offset:3px}
+.range{margin:44px 0 18px;height:18px;position:relative;background:#e4e1db;border-radius:4px}
+.range::before{content:"";position:absolute;height:100%;left:32%;right:8%;border-radius:4px;background:var(--tone)}
+.range::after{content:"60%";position:absolute;left:60%;top:-26px;transform:translateX(-50%);font:600 14px var(--mono)}
+.range i{position:absolute;left:60%;top:-5px;height:28px;border-left:2px solid var(--night);box-shadow:1px 0 var(--paper)}
+html:lang(tr) .range::after{content:"%60"}
+#votes[data-choice=yes]+.range::before{left:60%}
+#votes[data-choice=no]+.range::before{right:41%}
+.survey strong{color:var(--night)}
+@media(prefers-reduced-motion:no-preference){.range::before{transition:left .34s ease,right .34s ease}}
 .steps{display:grid;gap:44px;grid-template-columns:repeat(3,1fr);margin:42px 0 0;padding:0;list-style:none}
 .steps li{padding-top:23px;border-top:1px solid var(--rule)}
 .number{color:var(--tone);display:flex;justify-content:space-between;align-items:center}
@@ -277,6 +293,27 @@ footer{font-size:14px;padding:28px 2px;gap:18px;flex-wrap:wrap}
 <h2><span lang="en">How it works</span><span lang="tr">Nasıl çalışır?</span></h2>
 <ol class="steps"><li><div class="number">01<svg aria-hidden="true" viewBox="0 0 72 40"><path d="M4 20h18l10-12v24l11-12h25" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" /><circle cx="4" cy="20" r="3.6" fill="currentColor" /></svg></div><h3><span lang="en">Keep the facts straight</span><span lang="tr">Gerçekleri ayır</span></h3><p><span lang="en">The shopping list is live. Supplier ordering is still a plan. Record each separately.</span><span lang="tr">Alışveriş listesi yayında. Tedarikçiye sipariş verme henüz planda. İkisini ayrı kaydet.</span></p></li><li><div class="number">02<svg aria-hidden="true" viewBox="0 0 72 40"><path d="M4 20h19l13-12h30M23 20l13 12h30" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" /><circle cx="4" cy="20" r="3.6" fill="currentColor" /></svg></div><h3><span lang="en">Revisit the old bet</span><span lang="tr">Eski kararı gözden geçir</span></h3><p><span lang="en">Ask whether referral growth still matters more than the wait for approval.</span><span lang="tr">Tavsiye yoluyla büyümenin onay bekleme süresinden hâlâ daha önemli olup olmadığını sor.</span></p></li><li><div class="number">03<svg aria-hidden="true" viewBox="0 0 72 40"><path d="M4 20h28l9 10L64 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" /><circle cx="4" cy="20" r="3.6" fill="currentColor" /></svg></div><h3><span lang="en">Name the next signal</span><span lang="tr">Sıradaki ölçütü belirle</span></h3><p><span lang="en">Agree what would justify expanding the pilot and which result would stop it.</span><span lang="tr">Hangi bulgunun pilotu büyütmeye, hangisinin durdurmaya yeteceğini kararlaştır.</span></p></li></ol>
 </section>
+<section class="insight survey" aria-labelledby="survey-title">
+<div>
+<div class="tag"><span lang="en">Fictional pilot survey</span><span lang="tr">Kurgusal pilot anketi</span></div>
+<h2 id="survey-title"><span lang="en">Is 80% enough to go ahead?</span><span lang="tr">%80 destek yeterli mi?</span></h2>
+<p><span lang="en">PocketMeal invites 80 of 100 restaurants to a survey. Of 40 respondents, 32 want an approval step. Support among invitees could be 40–90%. The team needs at least 60 yes votes across all 100 restaurants to test a prototype.</span><span lang="tr">PocketMeal, 100 restorandan 80’ini ankete davet etti. Yanıt veren 40 restoranın 32’si onay adımı istiyor. Davetlilerin desteği %40–90 arasında olabilir. Prototipi denemek için 100 restoranın en az 60’ından evet yanıtı gerekiyor.</span></p>
+</div>
+<div>
+<fieldset id="votes" hidden>
+<legend><span lang="en">Try a different set of answers</span><span lang="tr">Yeni yanıtlarla sonucu dene</span></legend>
+<label><input type="radio" name="votes" value="base" autocomplete="off" checked><span lang="en">Initial 40</span><span lang="tr">İlk 40</span></label>
+<label><input type="radio" name="votes" value="yes" autocomplete="off"><span lang="en">+28 yes</span><span lang="tr">+28 evet</span></label>
+<label><input type="radio" name="votes" value="no" autocomplete="off"><span lang="en">+33 no</span><span lang="tr">+33 hayır</span></label>
+</fieldset>
+<div class="range" aria-hidden="true"><i></i></div>
+<div id="vote-result" aria-live="polite" aria-atomic="true">
+<p data-votes="base"><span lang="en"><strong>32–92% · Still open.</strong> The 40 unanswered invitations and 20 restaurants outside the survey could swing the result either way.</span><span lang="tr"><strong>%32–92 · Sonuç belirsiz.</strong> Yanıt vermeyen 40 ve davet almayan 20 restoran sonucu her iki yönde de değiştirebilir.</span></p>
+<p data-votes="yes" hidden><span lang="en"><strong>60–92% · Threshold met.</strong> Even if all 32 remaining restaurants say no, the team can test the prototype. Adoption is still unknown.</span><span lang="tr"><strong>%60–92 · Eşiğe ulaşıldı.</strong> Kalan 32 restoranın tamamı hayır dese bile ekip prototipi deneyebilir. Gerçek kullanım hâlâ belirsiz.</span></p>
+<p data-votes="no" hidden><span lang="en"><strong>32–59% · Out of reach.</strong> Even if all 27 remaining restaurants say yes, the team would fall one vote short.</span><span lang="tr"><strong>%32–59 · Eşiğe ulaşılamaz.</strong> Kalan 27 restoranın tamamı evet dese bile bir oy eksik kalır.</span></p>
+</div>
+</div>
+</section>
 <section id="use" class="usage dark">
 <div>
 <h2><span lang="en">Use Venturemorph</span><span lang="tr">Venturemorph ile başla</span></h2>
@@ -306,6 +343,16 @@ footer{font-size:14px;padding:28px 2px;gap:18px;flex-wrap:wrap}
 <script>
 const page=document.documentElement
 const choose=id=>document.getElementById(id)
+const votes=choose('votes')
+function showBounds(){
+  const choice=votes.querySelector('input:checked').value
+  votes.dataset.choice=choice
+  for(const result of choose('vote-result').children)result.hidden=result.dataset.votes!==choice
+}
+votes.addEventListener('change',showBounds)
+window.addEventListener('pageshow',showBounds)
+votes.hidden=false
+showBounds()
 const copy=choose('copy')
 let selected=0
 let timer
