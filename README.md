@@ -193,6 +193,26 @@ Run the optional local calculation from the repository root with Python 3.8+ or 
 python -I -B skills/venturemorph/scripts/survey_bounds.py --eligible 100 --invited 80 --responses 40 --yes 32 --threshold 60
 ```
 
+## Would extra work change the priority?
+
+Fictional PocketMeal example. Both plans meet the same quality bar this month. The team wants to maximize completed setups per staff-hour. Its early preference for A assumes six hours. Including support could raise that to ten.
+
+| A's staff-hours | A · 120 setups | B · 90 setups in 6 hours | Higher rate |
+| ---: | ---: | ---: | --- |
+| 6 | 20 per hour | 15 per hour | A |
+| 8 | 15 per hour | 15 per hour | Tie |
+| 10 | 12 per hour | 15 per hour | B |
+
+**Measure support time before committing.** A leads below eight hours, B above eight. If the team needs the largest total regardless of hours, this rate comparison answers a different question.
+
+[Check the assumptions and calculate by hand](skills/venturemorph/references/evidence-and-change.md#when-effort-can-reverse-a-priority) or run the optional offline helper from the repository root with Python 3.8+.
+
+```sh
+python -I -B skills/venturemorph/scripts/compare_effort.py --same-basis --a-outcomes 120 --a-hours 6 10 --b-outcomes 90 --b-hours 6
+```
+
+The example returns `comparison = reverses` and `tie_at_a_hours = "8"`. The [bilingual guide source](site/index.html) includes an interactive version.
+
 ## Keep continuity between reviews
 
 Store each project's state in the project being reviewed:
@@ -218,6 +238,7 @@ For attachment-based use in ChatGPT, provide:
 5. [`scripts/check_state.py`](skills/venturemorph/scripts/check_state.py) only if the host can execute Python and you want automated state validation.
 6. [`scripts/compare_mix.py`](skills/venturemorph/scripts/compare_mix.py) and matched aggregate counts only if you want to calculate audience and rate changes with Python.
 7. [`scripts/survey_bounds.py`](skills/venturemorph/scripts/survey_bounds.py) for an optional yes/no survey check with a fixed eligible group.
+8. [`scripts/compare_effort.py`](skills/venturemorph/scripts/compare_effort.py) to see when one effort estimate changes the priority.
 
 Ask ChatGPT to follow the attached workflow. If a reference is missing, the skill returns the available review and labels the missing resource; it does not pretend to have read it. If your workspace supports native installation, install the complete `skills/venturemorph` folder according to that product's instructions.
 
@@ -231,7 +252,7 @@ The repository includes [`agents/openai.yaml`](skills/venturemorph/agents/openai
 | [`skills/venturemorph/references/`](skills/venturemorph/references/) | Supporting review and decision guidance |
 | [`skills/venturemorph/assets/`](skills/venturemorph/assets/) | Review scaffold, project-state templates, and example |
 | [`skills/venturemorph/agents/`](skills/venturemorph/agents/) | Host-facing metadata |
-| [`skills/venturemorph/scripts/`](skills/venturemorph/scripts/) | Optional state validation, audience mix analysis and survey bounds |
+| [`skills/venturemorph/scripts/`](skills/venturemorph/scripts/) | Optional state validation, audience mix analysis, survey bounds and effort comparisons |
 | [`tests/`](tests/) | Repository checks |
 
 <details>

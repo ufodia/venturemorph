@@ -61,6 +61,28 @@ Match the result to its experiment ID, cohort, and version or exposure dates. St
 
 If sources conflict, show the material difference and check whether they describe different cohorts, versions, or an authorized change during the run. Keep the comparison or decision unresolved when the missing term could change it. Retain observations with their original scope and honor any independently evidenced stopping trigger. Record any later proposed protocol separately so the original result remains interpretable.
 
+## When effort can reverse a priority
+
+Use this comparison only when the agreed goal is equivalent outcomes per staff-hour. Confirm both plans meet the constraints, including quality and capacity. Match the audience, outcome definition, time window and labor included. Count all person-hours, including setup and support. Keep each estimate's source and uncertainty visible.
+
+Hold both outcome counts and B's effort fixed. Vary A's effort over its supported range. If another input also varies, show separate, named scenarios or leave the ranking open. Never treat a missing count as zero. If the goal is total reach, a deadline or another measure, compare against that goal directly.
+
+1. Divide B's outcomes by its hours. Compare this rate with A's outcomes divided by its minimum and maximum hours.
+2. For two positive counts, the plans tie when A takes `A outcomes × B hours / B outcomes`. Compare before rounding. A leads below that point and B above it. A tie at an endpoint leaves only one possible leader. If just one count is zero, the positive rate leads. Two zero counts tie throughout.
+3. If the lead changes, name the effort assumption behind earlier advice. Identify a small measurement that would put the estimate on one side of the threshold. Keep the priority conditional until that evidence exists.
+
+**Fictional example.** A team provisionally favors A for 120 completed setups in six staff-hours. B delivers 90 in six. An updated estimate puts A at six to ten hours including support. A drops from 20 to 12 setups per hour across that range and ties B's 15 at eight hours. Time a representative batch including support and recheck quality. If the estimate still spans eight hours, the comparison remains open.
+
+The optional [local calculator](../scripts/compare_effort.py) needs Python 3.8+ and aggregate values only. From the repository root, confirm the comparison basis with `--same-basis` only after checking the assumptions above.
+
+```sh
+python -I -B skills/venturemorph/scripts/compare_effort.py --same-basis --a-outcomes 120 --a-hours 6 10 --b-outcomes 90 --b-hours 6
+```
+
+Use nonnegative whole counts and positive hours up to 10¹², with at most six decimal places for hours. Supply the lower endpoint first. The result expresses rates and hours as exact strings, including fractions. `comparison` is `A`, `B`, `tie`, `A_or_tie`, `B_or_tie` or `reverses`. A null `tie_at_a_hours` means there is no unique tie within the supplied range. The flag records a caller's assumption. The calculator cannot verify the underlying evidence.
+
+The [PM Skills sensitivity exercise](https://github.com/product-on-purpose/pm-skills/blob/aef06920755264927775ebe3524e5d40d3454223/skills/define-prioritization-framework/SKILL.md#L129-L135) (Apache-2.0) inspired this independent calculation.
+
 ## Work with uncertainty
 
 Ask only about missing information that could change the decision. If immediate work is requested, proceed with explicit conditional assumptions. When routes cannot be distinguished, select the smallest reversible learning step.

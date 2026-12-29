@@ -78,6 +78,8 @@ Connect each route's target user, product improvement, growth mechanism, busines
 
 Prioritize up to three improvements within constraints. Specify the user problem, changed behavior, expected outcome, effort/dependency, risk, and validation. Label unsupported estimates. Explain what is deferred and why.
 
+When comparing equivalent outcomes per staff-hour, [check whether the effort range changes the priority](references/evidence-and-change.md#when-effort-can-reverse-a-priority). Identify the break-even point and what to measure before committing.
+
 Read [growth-and-experiments.md](references/growth-and-experiments.md) for bottleneck diagnosis, metrics, discovery, and experiment design.
 
 ## 5. Decide what the brand should become

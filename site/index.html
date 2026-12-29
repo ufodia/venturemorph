@@ -66,8 +66,8 @@ h2{font-size:clamp(38px,4.4vw,65px);line-height:1.06}
 .insight h2{font-size:clamp(30px,3.3vw,45px);margin-top:13px;max-width:22ch}
 .insight p{font-size:clamp(18px,1.46vw,22px);line-height:1.6;align-self:center;max-width:56ch}
 .method{padding:90px 0}
-.survey{margin-bottom:clamp(50px,7vw,90px);border-color:var(--rule)}
-.survey p{font-size:17px;line-height:1.5;margin-top:16px;color:var(--slate)}
+.survey,.effort{border-color:var(--rule)}
+.survey p,.effort p{font-size:17px;line-height:1.5;margin-top:16px;color:var(--slate)}
 .survey fieldset{border:0;padding:0;margin:0;min-width:0}
 .survey legend{font-weight:600;margin-bottom:12px;padding:0}
 .survey label{display:inline-flex;align-items:center;min-height:44px;gap:6px;margin-right:15px;cursor:pointer}
@@ -82,6 +82,21 @@ html:lang(tr) .range::after{content:"%60"}
 #votes[data-choice=no]+.range::before{right:41%}
 .survey strong{color:var(--night)}
 @media(prefers-reduced-motion:no-preference){.range::before{transition:left .34s ease,right .34s ease}}
+.effort{margin-bottom:clamp(50px,7vw,90px);border-top:0}
+.effort label,.rates figcaption{font-weight:600}
+.effort label,.hours-scale{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.effort label b{color:var(--tone);white-space:nowrap}
+#effort-hours{display:block;width:100%;margin:10px 0;height:44px;cursor:pointer;accent-color:var(--tone)}
+#effort-hours:focus-visible{outline:3px solid var(--tone);outline-offset:2px}
+.hours-scale{font:14px var(--mono);color:var(--slate);margin-bottom:23px;padding-inline:4px 0}
+.rates{display:grid;gap:10px}
+.rates div{display:grid;align-items:center;grid-template-columns:1ch 1fr 5ch;gap:12px;font:600 17px var(--mono);text-align:right}
+.rates i{display:block;height:16px;border-radius:3px;background:#e4e1db}
+.rates i::before{content:"";display:block;width:var(--rate,100%);height:100%;background:var(--tone);border-radius:inherit}
+.rates .fixed::before{width:75%;background:repeating-linear-gradient(-45deg,var(--night) 0 3px,transparent 3px 5px)}
+@media(prefers-reduced-motion:no-preference){.rates i::before{transition:width .22s ease-out}}
+@media(forced-colors:active){.rates i::before{outline:2px solid CanvasText}}
+#effort-result{color:var(--night);min-height:3em;text-wrap:pretty}
 .steps{display:grid;gap:44px;grid-template-columns:repeat(3,1fr);margin:42px 0 0;padding:0;list-style:none}
 .steps li{padding-top:23px;border-top:1px solid var(--rule)}
 .number{color:var(--tone);display:flex;justify-content:space-between;align-items:center}
@@ -155,7 +170,7 @@ footer{font-size:14px;padding:28px 2px;gap:18px;flex-wrap:wrap}
 #example{scroll-margin-top:18px}
 #status{min-height:1.6em;margin-top:12px;color:var(--glow)}
 </style>
-<noscript><style>button,.actions,.buttons{display:none}.plot [hidden],.insight [hidden]{display:block!important}</style></noscript>
+<noscript><style>button,.actions,.buttons{display:none}.plot [hidden],#vote-result [hidden]{display:block!important}</style></noscript>
 </head>
 <body id="top">
 <a class="skip" href="#intro"><span lang="en">Skip to content</span><span lang="tr">İçeriğe geç</span></a>
@@ -314,6 +329,27 @@ footer{font-size:14px;padding:28px 2px;gap:18px;flex-wrap:wrap}
 </div>
 </div>
 </section>
+<section class="insight effort" id="effort" aria-labelledby="effort-title">
+<div>
+<div class="tag"><span lang="en">Fictional setup plans</span><span lang="tr">Kurgusal kurulum planları</span></div>
+<h2 id="effort-title"><span lang="en">When do the plans tie?</span><span lang="tr">İki plan ne zaman eşitlenir?</span></h2>
+<p><span lang="en">PocketMeal can try either plan this month. Assume equal quality and fixed totals. A completes 120 setups in 6–10 staff-hours and B completes 90 in 6. Which delivers more setups per hour?</span><span lang="tr">PocketMeal bu ay iki plandan birini deneyebilir. Aynı kalite düzeyinde A’nın 6–10 saatte 120, B’nin 6 saatte 90 kurulum tamamladığını varsay. Çalışma saati başına hangi plan daha çok kurulum sağlıyor?</span></p>
+<p><span lang="en">At 8 hours the rates match. Time a small trial of A before committing.</span><span lang="tr">A planı 8 saat sürerse iki plan eşitlenir. Karar vermeden önce küçük bir denemeyle A’nın süresini ölç.</span></p>
+</div>
+<div>
+<div id="effort-control" hidden>
+<label for="effort-hours"><span lang="en">Adjust plan A’s effort</span><span lang="tr">A planının süresini değiştir</span><b aria-hidden="true"><span id="hours-value">6</span> <span lang="en">hours</span><span lang="tr">saat</span></b></label>
+<input id="effort-hours" type="range" min="6" max="10" value="6" step="1" autocomplete="off">
+<div class="hours-scale" aria-hidden="true"><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span></div>
+</div>
+<figure class="rates">
+<figcaption><span lang="en">Completed setups per staff-hour</span><span lang="tr">Çalışma saati başına tamamlanan kurulum</span></figcaption>
+<div>A<i id="effort-bar" aria-hidden="true"></i><span id="effort-rate">20</span></div>
+<div>B<i class="fixed" aria-hidden="true"></i><span>15</span></div>
+</figure>
+<p id="effort-result" role="status" aria-atomic="true"><span lang="en">At 6 hours, A completes more setups per hour.</span><span lang="tr">A planı 6 saat sürerse saat başına daha çok kurulum sağlar.</span></p>
+</div>
+</section>
 <section id="use" class="usage dark">
 <div>
 <h2><span lang="en">Use Venturemorph</span><span lang="tr">Venturemorph ile başla</span></h2>
@@ -353,6 +389,24 @@ votes.addEventListener('change',showBounds)
 window.addEventListener('pageshow',showBounds)
 votes.hidden=false
 showBounds()
+const effortHours=choose('effort-hours')
+function showEffort(){
+  const hours=effortHours.valueAsNumber
+  const tr=page.lang==='tr'
+  const rate=120/hours
+  const value=rate.toLocaleString(page.lang,{maximumFractionDigits:2})
+  choose('hours-value').textContent=hours
+  effortHours.setAttribute('aria-valuetext',hours+(tr?' saat':' hours'))
+  choose('effort-rate').textContent=value
+  choose('effort-bar').style.setProperty('--rate',rate/20*100+'%')
+  const lead=rate>15?'A':'B'
+  choose('effort-result').textContent=rate===15
+    ? (tr?'İki plan da saatte 15 kuruluma ulaşıyor.':'Both plans reach 15 setups per staff-hour.')
+    : (tr?`${lead} önde. A saatte ${value}, B ise 15 kurulum tamamlıyor.`:`${lead} leads. A averages ${value} setups per hour and B averages 15.`)
+}
+effortHours.addEventListener('input',showEffort)
+window.addEventListener('pageshow',showEffort)
+choose('effort-control').hidden=false
 const copy=choose('copy')
 let selected=0
 let timer
@@ -379,6 +433,7 @@ choose('switch').addEventListener('click',()=>{
 choose('replay').addEventListener('click',()=>show(selected,true))
 function language(code){
   page.lang=code
+  showEffort()
   choose('replay').setAttribute('aria-label',code==='tr'?'Görsel anlatımı tekrarla':'Replay illustration')
   choose('language').textContent=code==='tr'?'EN':'TR'
   choose('language').setAttribute('aria-label',code==='tr'?'Switch to English':'Türkçe göster')
