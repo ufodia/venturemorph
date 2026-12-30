@@ -1,6 +1,6 @@
 ---
 name: venturemorph
-description: "Evolve a project's product direction, growth strategy, brand name, and brand personality together using evidence and portable decision memory. Use for project reviews, feature prioritization, growth bottlenecks, product surveys with missing responses, conversion or retention changes masked by audience mix, idea development, audience or pricing changes, pivots, naming and renaming decisions, brand drift, and reassessing earlier advice after new results. Compare what changed, identify product-growth-brand tradeoffs, recommend a coherent direction, and design one measurable experiment."
+description: "Evolve a project's product direction, growth strategy, brand name, and brand personality together using evidence and portable decision memory. Use for project reviews, feature prioritization, growth bottlenecks, product surveys with missing responses, conversion or retention changes masked by audience mix, customer losses hidden by growth, idea development, audience or pricing changes, pivots, naming and renaming decisions, brand drift, and reassessing earlier advice after new results. Compare what changed, identify product-growth-brand tradeoffs, recommend a coherent direction, and design one measurable experiment."
 ---
 
 # Venturemorph
@@ -105,6 +105,8 @@ When reviewing results, recover the original protocol and check cohort, denomina
 For a yes/no survey about a fixed audience, [check whether missing answers can change the decision](references/growth-and-experiments.md#bound-support-in-a-fixed-cohort) before applying a threshold to the whole group.
 
 If the metric definition changed, [compare both periods under each rule](references/growth-and-experiments.md#separate-a-definition-change-from-a-behavior-change) before revising the recommendation.
+
+For account retention, [trace the starting cohort](references/growth-and-experiments.md#trace-the-starting-cohort) and check whether unresolved matches could change the decision.
 
 If audience shares changed, [separate shifts in audience mix from changes within segments](references/growth-and-experiments.md#check-whether-the-audience-mix-reversed-the-trend) before crediting the product or blaming a channel.
 

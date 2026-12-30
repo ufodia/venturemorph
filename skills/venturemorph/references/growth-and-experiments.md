@@ -85,6 +85,23 @@ If a cell cannot be reconstructed, mark it unknown and identify the missing reco
 
 Method informed by [Magnus Hedemark's metric definition review](https://github.com/magnus919/agent-skills/blob/05b06a59ed3eac269eeb59d789e83d43998f4d39/product-analytics-and-measurement/references/metric-tree.md#when-a-customer-count-changes-meaning).
 
+### Trace the starting cohort
+
+How many accounts active at the start are active at the end? Use the same activity rule at both dates. Match unique accounts locally across complete snapshots and report only aggregate counts. An account present on both dates counts as one match even if it left and returned in between. Two snapshots cannot show uninterrupted activity.
+
+Split the closing total into confirmed matches, first-time accounts, returning accounts absent at the start and unresolved matches. Count each closing account once, even after a plan change. Exclude signups that left before the end. If the categories overlap, the counts fail to reconcile, confirmed matches exceed the starting count or the starting count is zero, withhold the rate.
+
+| Fictional pilot with 100 paying accounts at the start | Matched | First-time | Back after an earlier absence | Unresolved | Total |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| First pass | 80 | 23 | 0 confirmed | 7 | 110 |
+| After checking the seven accounts | 80 | 23 | 7 | 0 | 110 |
+
+Divide confirmed matches by the starting count for the lower bound. For the upper bound, add unresolved accounts to matches, capped at the starting count, then divide. If the missing count itself is unknown, request the breakdown. Never assume zero.
+
+Suppose expansion requires at least 85% retention. At **80–87%**, five additional matches would meet the target and three confirmed nonmatches would rule it out. All seven turn out to be former customers who were inactive at the start. Retention is **80%** despite 10% net growth. Hold expansion and investigate why 20 original accounts stopped paying before attributing the loss to a product change.
+
+The starting cohort approach draws on [Corey Haines’s retention guide](https://github.com/coreyhaines31/marketingskills/blob/47035bbd89c1b472dc54c011189d234d68e9c234/skills/churn-prevention/references/retention-math.md#L5-L21) (MIT). The incomplete matching example and decision bounds are original.
+
 ### Check whether the audience mix reversed the trend
 
 Before crediting onboarding for higher activation, compare the same acquisition channels in both periods. Choose a segment defined before exposure and relevant to the decision. Keep the outcome definition, unit, eligibility and observation window consistent. Check for overlapping users, missing channels and immature cohorts. A matching total alone cannot prove those conditions.

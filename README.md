@@ -48,6 +48,8 @@ After cloning, open [site/index.html](site/index.html) in your browser for the l
 
 An activation rate can rise while every channel performs worse. [Check the audience mix](skills/venturemorph/references/growth-and-experiments.md#check-whether-the-audience-mix-reversed-the-trend) by hand or with the optional CSV calculator before expanding a rollout.
 
+**Did growth hide customer losses?** In a fictional pilot, paying accounts grow from 100 to 110. Of those 110, 23 are new and seven returned after being inactive at the start. [Trace the starting cohort](skills/venturemorph/references/growth-and-experiments.md#trace-the-starting-cohort) to see why 80% retention misses an 85% expansion target and when seven unresolved matches could change the decision.
+
 The instructions prohibit invented performance numbers, unsupported or unscoped availability claims, and promises of a perfect or unique strategy. Real domain and handle checks are reported with their source, time, and scope.
 
 ## How it works
