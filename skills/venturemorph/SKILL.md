@@ -80,6 +80,8 @@ Prioritize up to three improvements within constraints. Specify the user problem
 
 When comparing equivalent outcomes per staff-hour, [check whether the effort range changes the priority](references/evidence-and-change.md#when-effort-can-reverse-a-priority). Identify the break-even point and what to measure before committing.
 
+For a price change, [compare the volumes needed to preserve revenue and contribution](references/evidence-and-change.md#can-the-new-price-preserve-contribution). Check capacity and evidence of demand separately.
+
 Read [growth-and-experiments.md](references/growth-and-experiments.md) for bottleneck diagnosis, metrics, discovery, and experiment design.
 
 ## 5. Decide what the brand should become

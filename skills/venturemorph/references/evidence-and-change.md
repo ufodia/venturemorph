@@ -83,6 +83,24 @@ Use nonnegative whole counts and positive hours up to 10¹², with at most six d
 
 The [PM Skills sensitivity exercise](https://github.com/product-on-purpose/pm-skills/blob/aef06920755264927775ebe3524e5d40d3454223/skills/define-prioritization-framework/SKILL.md#L129-L135) (Apache-2.0) inspired this independent calculation.
 
+## Can the new price preserve contribution?
+
+For a full switch on one offer, match the paying unit, currency, audience and time window. Use realized prices after discounts and refunds. Count costs that scale with each unit, including usage, support and processing fees. Keep fixed costs unchanged and variable cost per unit constant within each scenario. If plans coexist, costs jump at a threshold or the mix shifts, model each group or range separately. Label estimates and keep unknown costs open.
+
+1. Calculate revenue as `units × price` and contribution as `units × (price − variable cost per unit)`. Start with positive contribution.
+2. Divide each total by its corresponding proposed amount per unit and round up to a whole unit. A zero or negative amount cannot recover a positive total at any volume.
+3. Compare each minimum with service capacity. If the required volume fits, look for demand evidence at the proposed price before recommending a switch. These thresholds say nothing about whether fixed costs are covered.
+
+**Fictional example.** At $20 per month and $8 variable cost, 100 accounts contribute $1,200. A $16 price at the same cost needs 125 accounts to preserve revenue and 150 to preserve contribution. Even selling all 140 available places leaves an $80 contribution shortfall. Revisit the discount proposal. At 140 sales, a $17 price would preserve contribution, but willingness to pay at that price remains untested.
+
+Optional [Python 3.8+ calculator](../scripts/compare_price.py) from the repository root. Supply current units, price and variable cost, then proposed price and variable cost. Use whole numbers from 0 to 9,999,999 and the same scale for all amounts, such as cents. Confirm assumptions with `--same-basis`. Omit `--capacity` if unknown. A null `minimum_units` means the corresponding target is unreachable. The signed `delta_at_capacity` assumes every available place sells.
+
+```sh
+python -I -B skills/venturemorph/scripts/compare_price.py --same-basis --current 100 20 8 --proposed 16 8 --capacity 140
+```
+
+Related MIT workflows reviewed for this independent calculation include [Emotix pricing strategy](https://github.com/emotixco/claude-skills-founder/blob/191d046bbf01e111bbd4e00201093c6fd12ebe5f/plugin/skills/pricing-strategy/SKILL.md) and [SkillMedev unit economics](https://github.com/SkillMedev/skills/blob/97a13607d669157a4a16d5ba79b77f208319f7b9/skills/unit-economics/SKILL.md).
+
 ## Work with uncertainty
 
 Ask only about missing information that could change the decision. If immediate work is requested, proceed with explicit conditional assumptions. When routes cannot be distinguished, select the smallest reversible learning step.

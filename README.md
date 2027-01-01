@@ -109,7 +109,7 @@ with our previous state, revisit prior advice, and give me three priorities,
 one measurable experiment, and a keep/evolve/rename brand verdict.
 ```
 
-Git is used for the installation above. Python is only needed for the optional state checker and repository tests.
+Git is used for the installation above. Python is only needed for the optional state checker, calculators and repository tests.
 
 **Claude Code plugin**
 
@@ -215,6 +215,23 @@ python -I -B skills/venturemorph/scripts/compare_effort.py --same-basis --a-outc
 
 The example returns `comparison = reverses` and `tie_at_a_hours = "8"`. The [bilingual guide source](site/index.html) includes an interactive version.
 
+## Can a discount increase revenue while reducing contribution?
+
+In this fictional example, PocketMeal considers cutting its monthly price from $20 to $16. Serving each restaurant costs $8 per month. Fixed costs stay the same.
+
+| Scenario | Paying restaurants | Revenue | Contribution after variable costs |
+| --- | ---: | ---: | ---: |
+| Current | 100 | $2,000 | $1,200 |
+| New price at full capacity | 140 | $2,240 | $1,120 |
+
+**Revisit the discount.** Revenue recovers at 125 restaurants. Preserving contribution needs 150, ten beyond capacity. Even a sold-out pilot would fall $80 short per month.
+
+[Check the assumptions by hand](skills/venturemorph/references/evidence-and-change.md#can-the-new-price-preserve-contribution) or run the optional Python 3.8+ calculator.
+
+```sh
+python -I -B skills/venturemorph/scripts/compare_price.py --same-basis --current 100 20 8 --proposed 16 8 --capacity 140
+```
+
 ## Keep continuity between reviews
 
 Store each project's state in the project being reviewed:
@@ -241,6 +258,7 @@ For attachment-based use in ChatGPT, provide:
 6. [`scripts/compare_mix.py`](skills/venturemorph/scripts/compare_mix.py) and matched aggregate counts only if you want to calculate audience and rate changes with Python.
 7. [`scripts/survey_bounds.py`](skills/venturemorph/scripts/survey_bounds.py) for an optional yes/no survey check with a fixed eligible group.
 8. [`scripts/compare_effort.py`](skills/venturemorph/scripts/compare_effort.py) to see when one effort estimate changes the priority.
+9. [`scripts/compare_price.py`](skills/venturemorph/scripts/compare_price.py) to compare pricing thresholds with capacity.
 
 Ask ChatGPT to follow the attached workflow. If a reference is missing, the skill returns the available review and labels the missing resource; it does not pretend to have read it. If your workspace supports native installation, install the complete `skills/venturemorph` folder according to that product's instructions.
 
@@ -254,7 +272,7 @@ The repository includes [`agents/openai.yaml`](skills/venturemorph/agents/openai
 | [`skills/venturemorph/references/`](skills/venturemorph/references/) | Supporting review and decision guidance |
 | [`skills/venturemorph/assets/`](skills/venturemorph/assets/) | Review scaffold, project-state templates, and example |
 | [`skills/venturemorph/agents/`](skills/venturemorph/agents/) | Host-facing metadata |
-| [`skills/venturemorph/scripts/`](skills/venturemorph/scripts/) | Optional state validation, audience mix analysis, survey bounds and effort comparisons |
+| [`skills/venturemorph/scripts/`](skills/venturemorph/scripts/) | Optional state validation, audience mix analysis, survey bounds, effort and pricing comparisons |
 | [`tests/`](tests/) | Repository checks |
 
 <details>

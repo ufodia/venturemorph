@@ -66,8 +66,8 @@ h2{font-size:clamp(38px,4.4vw,65px);line-height:1.06}
 .insight h2{font-size:clamp(30px,3.3vw,45px);margin-top:13px;max-width:22ch}
 .insight p{font-size:clamp(18px,1.46vw,22px);line-height:1.6;align-self:center;max-width:56ch}
 .method{padding:90px 0}
-.survey,.retention,.effort{border-color:var(--rule)}
-.survey p,.retention p,.effort p{font-size:17px;line-height:1.5;margin-top:16px;color:var(--slate)}
+.survey,.retention,.pricing,.effort{border-color:var(--rule)}
+.survey p,.retention p,.pricing p,.effort p{font-size:17px;line-height:1.5;margin-top:16px;color:var(--slate)}
 .survey fieldset{border:0;padding:0;margin:0;min-width:0}
 .survey legend{font-weight:600;margin-bottom:12px;padding:0}
 .survey label{display:inline-flex;align-items:center;min-height:44px;gap:6px;margin-right:15px;cursor:pointer}
@@ -82,9 +82,9 @@ html:lang(tr) .range::after{content:"%60"}
 #votes[data-choice=no]+.range::before{right:41%}
 .survey strong{color:var(--night)}
 @media(prefers-reduced-motion:no-preference){.range::before{transition:left .34s ease,right .34s ease}}
-.retention{border-top:0}
-.retention summary{color:var(--tone);font-weight:600;padding-block:12px;min-height:44px;cursor:pointer}
-.retention summary:focus-visible{outline:3px solid var(--tone);outline-offset:3px}
+.retention,.pricing{border-top:0}
+.insight summary{color:var(--tone);font-weight:600;padding-block:12px;min-height:44px;cursor:pointer}
+.insight summary:focus-visible{outline:3px solid var(--tone);outline-offset:3px}
 .retention .range{background:linear-gradient(to right,var(--tone) 80%,#e4e1db 80%)}
 .retention .range::before{left:80%;right:13%;border-radius:0;background:repeating-linear-gradient(-45deg,var(--tone) 0 2px,transparent 2px 5px)}
 .retention .range::after{content:"85%";left:85%}
@@ -350,6 +350,20 @@ footer{font-size:14px;padding:28px 2px;gap:18px;flex-wrap:wrap}
 <details>
 <summary><span lang="en">Check the seven records</span><span lang="tr">Yedi kaydı kontrol et</span></summary>
 <p><span lang="en"><strong>80% retained.</strong> All seven returned after a break that began before the pilot. Pause expansion and find out why 20 of the original restaurants stopped paying.</span><span lang="tr"><strong>İlk grubun %80’i kaldı.</strong> Yedi restoran da pilot başladığında abone değildi ve sonradan geri döndü. Pilotu genişletmeden önce ilk gruptaki 20 restoranın neden ödeme yapmayı bıraktığını araştır.</span></p>
+</details>
+</div>
+</section>
+<section class="insight pricing" id="pricing" aria-labelledby="price-title">
+<div>
+<div class="tag"><span lang="en">Fictional price change</span><span lang="tr">Kurgusal fiyat değişikliği</span></div>
+<h2 id="price-title"><span lang="en">Can volume cover a discount?</span><span lang="tr">Daha çok satış indirimi karşılar mı?</span></h2>
+<p><span lang="en">PocketMeal serves 100 restaurants at $20 a month and has room for 140. What if it cuts the price to $16? Variable cost stays at $8 per restaurant. Fixed costs stay the same.</span><span lang="tr">PocketMeal bugün 100 restorana ayda 20 dolardan hizmet veriyor. Kapasitesi 140 restoran. Fiyat 16 dolara düşerse ne olur? Restoran başına değişken maliyet 8 dolarda kalıyor. Sabit giderler değişmiyor.</span></p>
+</div>
+<div>
+<p><span lang="en"><strong>125 restaurants</strong> would restore monthly revenue to $2,000. To keep the $1,200 left after variable costs, PocketMeal would need <strong>150 restaurants</strong>.</span><span lang="tr"><strong>125 restoranla</strong> aylık ciro yeniden 2.000 dolara ulaşır. Değişken maliyetlerden sonra kalan 1.200 doları korumak içinse <strong>150 restoran</strong> gerekir.</span></p>
+<details>
+<summary><span lang="en">Check all 140 places</span><span lang="tr">Tam kapasitede sonucu gör</span></summary>
+<p><span lang="en"><strong>$80 short each month.</strong> Even if every place sells, $2,240 in revenue leaves just $1,120 after variable costs. Reconsider the discount.</span><span lang="tr"><strong>Ayda 80 dolar eksik kalır.</strong> 140 restoranın tamamı ödeme yapsa bile 2.240 dolar cirodan değişken maliyetler çıkınca 1.120 dolar kalır. İndirimi yeniden değerlendir.</span></p>
 </details>
 </div>
 </section>
